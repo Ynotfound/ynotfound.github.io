@@ -38,3 +38,17 @@ The main physical setting is four dimensions and the $D=4-\epsilon$ expansion, w
 For the two-dimensional banana graph with positive masses, the positive parameter contour passes through a nondegenerate minimum. Two lines give two roots. With three lines, the quadratic approximation to a nearby level set is an ellipse. This local picture determines the leading cut density at the normal threshold. Which other branches appear under continuation along larger paths?
 
 [Follow the derivation and check the determinant](/en/notes/banana-threshold/) · [Edition history](https://github.com/Ynotfound/YuPhysics/blob/8513d3ff28edb2d3efd8ad5d8dc69a5c5426847f/feynman-periods/research/README.md)
+
+## Thematic editions of the working paper
+
+The five English editions pair each argument with its supporting material. Section numbers refer to the October manuscript. These are reading editions of one working paper.
+
+- [Which parts of a Feynman period are visible?](/en/notes/period-visibility/) · [PDF, 45 pages](/papers/period-visibility.pdf)
+
+- [Energy characters and the geometry of graph families](/en/notes/energy-characters/) · [PDF, 30 pages](/papers/energy-characters.pdf)
+
+- [The four-edge banana beyond its pure period](/en/notes/banana-geometry/) · [PDF, 37 pages](/papers/banana-geometry.pdf)
+
+- [Cuts, contraction and the geometry of subtraction](/en/notes/forest-boundaries/) · [PDF, 45 pages](/papers/forest-boundaries.pdf)
+
+- [Massive momentum subtraction and a physical benchmark](/en/notes/massive-mom/) · [PDF, 35 pages](/papers/massive-mom.pdf)
