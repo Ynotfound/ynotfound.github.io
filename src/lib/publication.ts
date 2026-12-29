@@ -29,6 +29,25 @@ record('2026-12-29', 4, 'notes', [
 
 record('2026-12-29', 5, 'notes', ['phase-space-periods', 'measurement-ledger', 'harmonic-conjugates']);
 
+// One simultaneous public release. Position records editorial reading order.
+record('2026-12-29', 6, 'notes', [
+  'six-loop-qcd-nf4', 'seven-loop-field', 'eight-loop-projection',
+  'massive-paths-laurent', 'map-physics', 'weil-windows',
+  'six-loop-qed-pilot', 'five-loop-master-inputs', 'completion-openings',
+  'six-renormalization-channels', 'high-pole-reconstruction', 'connection-factor',
+  'collinear-periods', 'fixed-gram-power', 'nine-edge-elliptic',
+  'period-rank-boundaries', 'relative-interface', 'marked-moments',
+  'marked-spectators', 'transverse-flux', 'massless-transfer',
+  'recursive-descent', 'projective-replacement', 'scalar-interface',
+  'numerator-projection', 'moving-mass-window', 'massive-attachment',
+  'reflected-graphs', 'cut-variables', 'euclidean-response',
+  'mellin-contraction', 'eight-loop-response', 'five-loop-comparison',
+  'charge-crossover', 'threshold-sampling', 'compression-planner',
+  'comb-compression', 'rust-lookup-benchmark', 'matched-update-scores'
+]);
+
+export const workingDraftNotice = 'Unreviewed Working Draft — not peer-reviewed; results may change';
+
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);
 export function firstPublished(section: string, item: Article) {
   const known = release(section, item);

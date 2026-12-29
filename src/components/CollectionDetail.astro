@@ -1,4 +1,5 @@
 ---
+import { workingDraftNotice } from '../lib/publication';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ResearchTimeline from './ResearchTimeline.astro';
 interface Props { entry: any; Content: any; headings?: any[]; active: string; basePath: string; locale?: 'zh' | 'en'; sectionLabel: string; updates?: any[]; }
@@ -14,9 +15,10 @@ const projectNames = data.translationKey ? { [data.translationKey]: data.title }
   <div class="page-shell">
     <div class="breadcrumbs"><a href={locale === 'en' ? '/en/' : '/'}>{locale === 'en' ? 'Home' : '首页'}</a><span>/</span><a href={basePath}>{sectionLabel}</a><span>/</span>{data.title}</div>
     <div class="article-layout">
-      <article class="article-main">
+      <article class:list={['article-main', { 'working-paper': data.workingDraft }]}>
         <header class="page-heading">
           <p class="page-kicker">{data.category || data.kind || data.status || sectionLabel} {data.tags?.length ? '· ' + data.tags.join(' / ') : ''}</p>
+          {data.workingDraft && <strong class="draft-notice" lang="en">{workingDraftNotice}</strong>}
           <h1 class="page-title">{data.title}</h1><p class="page-lead">{data.description}</p>
           <div class="article-meta">
             {dateLabel(data.date) && <span>{locale === 'en' ? 'Published' : '日期'} {dateLabel(data.date)}</span>}

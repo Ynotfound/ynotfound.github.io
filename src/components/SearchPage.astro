@@ -28,10 +28,10 @@ const isEnglish = locale === 'en';
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
     function render(query) {
       const q = query.trim().toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN');
-      const matches = q ? index.filter((item) => item.lang === locale && (item.title + ' ' + item.description + ' ' + item.tags + ' ' + item.body).toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN').includes(q)) : [];
+      const matches = q ? index.filter((item) => (item.lang === locale || (locale === 'zh' && item.englishOnly)) && ((item.notice || '') + ' ' + item.title + ' ' + item.description + ' ' + item.tags + ' ' + item.body).toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN').includes(q)) : [];
       if (count) count.textContent = q ? (locale === 'en' ? matches.length + ' result(s)' : matches.length + ' 条结果') : (locale === 'en' ? 'Enter a keyword to search.' : '输入关键词开始搜索。');
       if (!results) return;
-      results.innerHTML = matches.slice(0, 40).map((item) => '<a class="search-result" href="' + escapeHtml(item.url) + '"><small>' + escapeHtml(item.kind) + '</small><h2>' + escapeHtml(item.title) + '</h2><p>' + escapeHtml(item.description) + '</p></a>').join('');
+      results.innerHTML = matches.map((item) => '<a class="search-result" href="' + escapeHtml(item.url) + '"><small>' + escapeHtml(item.kind) + '</small>' + (item.notice ? '<strong class="draft-notice" lang="en">' + escapeHtml(item.notice) + '</strong>' : '') + '<h2>' + escapeHtml(item.title) + '</h2><p>' + escapeHtml(item.description) + '</p></a>').join('');
       if (q && !matches.length) results.innerHTML = '<div class="empty-state"><span class="empty-mark">⌕</span><div><h2>' + (locale === 'en' ? 'No matching entries' : '没有找到匹配内容') + '</h2><p>' + (locale === 'en' ? 'Try another term or browse the sections.' : '尝试其他关键词，或直接浏览各个栏目。') + '</p></div></div>';
     }
     fetch('/search-index.json').then((response) => {
@@ -39,7 +39,7 @@ const isEnglish = locale === 'en';
       return response.json();
     }).then((data) => {
       index = data;
-      if (count) count.textContent = locale === 'en' ? index.filter((item) => item.lang === 'en').length + ' indexed entries' : '已索引 ' + index.filter((item) => item.lang === 'zh').length + ' 条内容';
+      if (count) count.textContent = locale === 'en' ? index.filter((item) => item.lang === 'en').length + ' indexed entries' : '已索引 ' + index.filter((item) => item.lang === 'zh' || item.englishOnly).length + ' 条内容';
       if (input?.value) render(input.value);
     }).catch(() => {
       if (count) count.textContent = locale === 'en' ? 'Search index unavailable.' : '搜索索引暂时不可用。';

@@ -1,4 +1,5 @@
 ---
+import { workingDraftNotice } from '../lib/publication';
 import BaseLayout from '../layouts/BaseLayout.astro';
 interface Props {
   title: string; description: string; kicker: string; active: string;
@@ -32,6 +33,7 @@ const actionLabelDefault = locale === 'en' ? 'Open entry ↗' : '查看详情 �
           {entries.map((entry) => <a class="note-row" lang={entry.data.lang} href={(locale === 'zh' && entry.data.lang === 'en' ? '/en' : '') + basePath + entry.data.translationKey + '/'}>
             <div>
               <div class="note-row-meta">{locale === 'zh' && entry.data.lang === 'en' && 'English · '}{entry.data.category || entry.data.kind || entry.data.status} {dateLabel(entry.data.date) && '· ' + dateLabel(entry.data.date)}</div>
+              {entry.data.workingDraft && <strong class="draft-notice" lang="en">{workingDraftNotice}</strong>}
               <h2>{entry.data.title}</h2><p>{entry.data.description}</p>
               {entry.data.tags?.length > 0 && <div class="card-tags">{entry.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>}
             </div>
