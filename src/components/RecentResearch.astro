@@ -1,0 +1,48 @@
+---
+import { getCollection } from 'astro:content';
+interface Props { locale?: 'zh' | 'en'; all?: boolean }
+const { locale = 'zh', all = false } = Astro.props;
+const zh = locale === 'zh';
+const notes = (await getCollection('notes', ({ data }) =>
+  !data.draft && data.lang === 'en' && data.englishOnly
+)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.data.order - a.data.order);
+const guide = (await getCollection('research', ({data}) =>
+  !data.draft && data.lang === 'en' && data.translationKey === 'feynman-periods'
+))[0];
+const visible = all ? notes : notes.slice(0, 6);
+const date = notes[0]?.data.date.toISOString().slice(0, 10);
+---
+{visible.length > 0 && (
+  <section id="recent" aria-labelledby="recent-heading">
+    <div class="heading">
+      <h2 id="recent-heading">{zh ? '近期研究与笔记' : 'Recent research and notes'}</h2>
+      <span><time datetime={date}>{date}</time>　/　English</span>
+    </div>
+    {guide && <a class="guide" href="/en/research/feynman-periods/">
+      {zh ? '费曼积分与周期 · 英文研究导读' : 'Feynman integrals and periods · Research guide'} ↗
+    </a>}
+    <ul>
+      {visible.map(({data}) => (
+        <li><a lang="en" href={'/en/notes/' + data.translationKey + '/'}>
+          <span>{data.title}</span><span aria-hidden="true">↗</span>
+        </a></li>
+      ))}
+    </ul>
+    {!all && <a class="more" href={zh ? '/notes/#recent' : '/en/notes/'}>
+      {zh ? '查看全部英文笔记' : 'Browse all notes'} →
+    </a>}
+  </section>
+)}
+<style>
+  #recent{scroll-margin-top:96px;margin:1.2rem 0 2rem;padding-top:1.15rem;border-top:1px solid var(--line)}
+  .heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem}
+  h2{font:500 22px/1.45 var(--display);margin:0}
+  .heading span{font:12px var(--mono);color:var(--muted)}
+  .guide,.more{display:inline-block;font-size:14px;line-height:1.6;margin-top:.6rem}
+  ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:.9rem 0 .25rem;gap:0 2rem}
+  li{border-top:1px solid var(--line)}
+  li a{display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:46px;padding:.7rem 0;font:16px/1.5 Georgia,serif}
+  li a span:last-child{color:var(--muted)}
+  a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:760px){ul{grid-template-columns:1fr}}
+</style>

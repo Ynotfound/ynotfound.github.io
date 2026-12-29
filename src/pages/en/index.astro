@@ -1,4 +1,5 @@
 ---
+import RecentResearch from '../../components/RecentResearch.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OrbitalField from '../../components/OrbitalField.astro';
 const portals = [
@@ -21,10 +22,12 @@ const portals = [
         <div class="home-actions">
           <a class="button button-primary" href="/en/research/">Explore research <span>↗</span></a>
           <a class="button button-quiet" href="/en/about/">About me <span>→</span></a>
+          <a class="button button-quiet" href="#recent">Latest notes <span>↓</span></a>
         </div>
       </div>
       <OrbitalField />
     </section>
+    <RecentResearch locale="en" />
     <nav class="portal-grid" aria-label="Site sections">
       {portals.map((portal) => <a class="portal-card" href={portal.href}>
         <span class="portal-index">{portal.n}</span>

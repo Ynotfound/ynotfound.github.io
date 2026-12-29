@@ -25,6 +25,7 @@ const actionLabelDefault = locale === 'en' ? 'Open entry ↗' : '查看详情 �
       <p class="page-lead">{description}</p>
       {actionHref && <div class="page-heading-action"><a class="button button-primary" href={actionHref}>{actionLabel ?? actionLabelDefault}</a></div>}
     </header>
+    <slot />
     {entries.length ? (
       variant === 'list' ? (
         <div class="note-list">
