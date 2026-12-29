@@ -16,6 +16,14 @@ draft: false
 
 **Unreviewed Working Draft — not peer-reviewed; results may change**
 
+[Expanded edition · 89 pages](/en/notes/physical-periods-expanded/) · [Download PDF](/papers/physical-periods-expanded.pdf)
+
+[From a marked heavy box to the diphoton amplitude · 37 pages](/en/notes/marked-box/) · [Download PDF](/papers/marked-box.pdf)
+
+The expanded edition integrates the helicity and angular-weight chapters below into a single argument, with additional derivations and checks.
+
+### Original eleven articles
+
 [Read the collected edition · 63 pages](/papers/physical-periods.pdf)
 
 These eleven articles follow a single question. When a period occurs in the geometry of a diagram, what evidence shows that a measurement needs it? Start with the two bounds on the physical kernel. The five-line construction supplies an upper bound, while the helicity and off-shell examples test what survives in a measured sum. The final articles follow the function through phase space and beam averaging. This is a selection from a longer manuscript.

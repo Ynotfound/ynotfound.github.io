@@ -1,5 +1,7 @@
 // Short labels for discovery. The linked manuscripts are in English.
 export const zhNoteTitles: Record<string, string> = {
+  "marked-box": "从带标记点的重夸克盒图到双光子振幅（37 页）",
+  "physical-periods-expanded": "费曼图的物理周期 · 英文扩充合订本（89 页）",
   "physical-kernel": "物理测量中哪些费曼周期会保留下来？",
   "five-lines": "五线积分的因果分支与有限多重对数表达",
   "amplitudes": "从积分系数到双光子振幅",

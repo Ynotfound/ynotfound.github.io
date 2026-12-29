@@ -62,6 +62,8 @@ record('2026-12-29', 8, 'notes', [
   'finite-distance'
 ]);
 
+record('2026-12-30', 9, 'notes', ['physical-periods-expanded', 'marked-box']);
+
 export const workingDraftNotice = 'Unreviewed Working Draft — not peer-reviewed; results may change';
 
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);
