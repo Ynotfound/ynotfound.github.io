@@ -27,6 +27,8 @@ record('2026-12-29', 4, 'notes', [
   'energy-characters', 'period-visibility', 'wheel-lookup'
 ]);
 
+record('2026-12-29', 5, 'notes', ['phase-space-periods', 'measurement-ledger', 'harmonic-conjugates']);
+
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);
 export function firstPublished(section: string, item: Article) {
   const known = release(section, item);
