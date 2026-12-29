@@ -48,6 +48,20 @@ record('2026-12-29', 6, 'notes', [
 
 record('2026-12-29', 7, 'notes', ['six-loop-qcd-c072']);
 
+record('2026-12-29', 8, 'notes', [
+  'physical-kernel',
+  'five-lines',
+  'amplitudes',
+  'diphoton-rank',
+  'angular-weights',
+  'off-shell',
+  'five-classes',
+  'low-energy',
+  'sunrise',
+  'beam-recovery',
+  'finite-distance'
+]);
+
 export const workingDraftNotice = 'Unreviewed Working Draft — not peer-reviewed; results may change';
 
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);

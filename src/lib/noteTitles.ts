@@ -1,5 +1,16 @@
 // Short labels for discovery. The linked manuscripts are in English.
 export const zhNoteTitles: Record<string, string> = {
+  "physical-kernel": "物理测量中哪些费曼周期会保留下来？",
+  "five-lines": "五线积分的因果分支与有限多重对数表达",
+  "amplitudes": "从积分系数到双光子振幅",
+  "diphoton-rank": "双光子八个螺旋度为何给出五个方向，直角处只剩两个？",
+  "angular-weights": "哪些角权能把积分化成端点值？",
+  "off-shell": "一个光子离壳时的完整正常割",
+  "five-classes": "六个椭圆积分与一个对数关系",
+  "low-energy": "零动量展开系数的有理性",
+  "sunrise": "从三体物理割到未切的日出图",
+  "beam-recovery": "从康普顿束流谱恢复硬过程",
+  "finite-distance": "有限转换距离如何改变函数类别",
   "six-loop-qcd-c072": "六圈 QCD 中尚未闭合的 C072 图：两项局部检验",
   "six-loop-qcd-nf4": "六圈 QCD β 函数的四次味数项：解析候选",
   "seven-loop-field": "从空积分表重建七圈场数据",

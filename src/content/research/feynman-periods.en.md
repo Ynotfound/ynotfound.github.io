@@ -12,6 +12,28 @@ featured: true
 draft: false
 ---
 
+## Physical periods of Feynman graphs
+
+**Unreviewed Working Draft — not peer-reviewed; results may change**
+
+[Read the collected edition · 63 pages](/papers/physical-periods.pdf)
+
+These eleven articles follow a single question. When a period occurs in the geometry of a diagram, what evidence shows that a measurement needs it? Start with the two bounds on the physical kernel. The five-line construction supplies an upper bound, while the helicity and off-shell examples test what survives in a measured sum. The final articles follow the function through phase space and beam averaging. This is a selection from a longer manuscript.
+
+1. [Which periods survive a physical measurement?](/en/notes/physical-kernel/) · [PDF, 6 pages](/papers/physical-kernel.pdf)
+2. [A five-line integral on its causal sheet](/en/notes/five-lines/) · [PDF, 6 pages](/papers/five-lines.pdf)
+3. [From integral coefficients to diphoton amplitudes](/en/notes/amplitudes/) · [PDF, 6 pages](/papers/amplitudes.pdf)
+4. [Why eight diphoton helicities give five directions, then two](/en/notes/diphoton-rank/) · [PDF, 6 pages](/papers/diphoton-rank.pdf)
+5. [Which angular weights leave only endpoints?](/en/notes/angular-weights/) · [PDF, 5 pages](/papers/angular-weights.pdf)
+6. [One virtual photon and the full normal cut](/en/notes/off-shell/) · [PDF, 6 pages](/papers/off-shell.pdf)
+7. [Six elliptic integrals and one logarithm](/en/notes/five-classes/) · [PDF, 6 pages](/papers/five-classes.pdf)
+8. [Rational Taylor coefficients at zero momentum](/en/notes/low-energy/) · [PDF, 5 pages](/papers/low-energy.pdf)
+9. [From a measured three-body cut to the uncut sunrise](/en/notes/sunrise/) · [PDF, 6 pages](/papers/sunrise.pdf)
+10. [Recovering a hard process from Compton spectra](/en/notes/beam-recovery/) · [PDF, 5 pages](/papers/beam-recovery.pdf)
+11. [A finite conversion distance changes the function class](/en/notes/finite-distance/) · [PDF, 5 pages](/papers/finite-distance.pdf)
+
+[Example checks](/checks/physical-periods.py) · [Helicity matrix calculation](/checks/diphoton-rank.py)
+
 ## Objective
 
 Build testable connections from Feynman-graph topology to parametric geometry and ultimately to physical observables. The goal is not merely to find closed forms for individual integrals, but to identify structures shared by graph families under geometric classification, function-space selection and physical operations.
