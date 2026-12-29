@@ -1,4 +1,5 @@
 ---
+import WorkingDraftList from './WorkingDraftList.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 interface Props { locale?: 'zh' | 'en'; }
 const { locale = 'zh' } = Astro.props;
@@ -12,10 +13,11 @@ const isEnglish = locale === 'en';
       <p class="page-lead">{isEnglish ? 'Search across notes, research, papers, projects, references and field notes.' : '跨栏目检索笔记、研究方向、论文、项目、参考资料与研究随笔。'}</p>
     </header>
     <div class="search-box">
-      <input type="search" data-search-input placeholder={isEnglish ? 'Search by title, topic or keyword…' : '输入标题、主题或关键词…'} aria-label={isEnglish ? 'Search the site' : '搜索网站'} autocomplete="off" />
+      <input type="search" data-search-input placeholder={isEnglish ? 'Search by title, topic or keyword…' : '可搜中文题名、英文或关键词…'} aria-label={isEnglish ? 'Search the site' : '搜索网站'} autocomplete="off" />
     </div>
     <p class="search-count" data-search-count aria-live="polite">{isEnglish ? 'Loading search index…' : '正在加载搜索索引…'}</p>
     <div class="search-results" data-search-results></div>
+    {!isEnglish && <div data-default-drafts><WorkingDraftList /></div>}
   </div>
   <script>
   // @ts-nocheck -- imperative DOM/Canvas runtime; content schemas and routes remain type-checked.
@@ -24,17 +26,19 @@ const isEnglish = locale === 'en';
     const results = root?.querySelector('[data-search-results]');
     const count = root?.querySelector('[data-search-count]');
     const locale = root?.getAttribute('data-locale') || 'zh';
+    const defaults = root?.querySelector('[data-default-drafts]');
     let index = [];
     const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
     function render(query) {
       const q = query.trim().toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN');
-      const matches = q ? index.filter((item) => (item.lang === locale || (locale === 'zh' && item.englishOnly)) && ((item.notice || '') + ' ' + item.title + ' ' + item.description + ' ' + item.tags + ' ' + item.body).toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN').includes(q)) : [];
-      if (count) count.textContent = q ? (locale === 'en' ? matches.length + ' result(s)' : matches.length + ' 条结果') : (locale === 'en' ? 'Enter a keyword to search.' : '输入关键词开始搜索。');
+      if (defaults) defaults.hidden = !!q;
+      const matches = q ? index.filter((item) => (item.lang === locale || (locale === 'zh' && item.englishOnly)) && ((item.notice || '') + ' ' + (item.zhTitle || '') + ' ' + (item.notice ? '未审核 工作稿 ' : '') + item.title + ' ' + item.description + ' ' + item.tags + ' ' + item.body).toLocaleLowerCase(locale === 'en' ? 'en' : 'zh-CN').includes(q)) : [];
+      if (count) count.textContent = q ? (locale === 'en' ? matches.length + ' result(s)' : matches.length + ' 条结果') : (locale === 'en' ? 'Enter a keyword to search.' : '下方按时间列出英文工作稿。输入关键词可搜索全站。');
       if (!results) return;
-      results.innerHTML = matches.map((item) => '<a class="search-result" href="' + escapeHtml(item.url) + '"><small>' + escapeHtml(item.kind) + '</small>' + (item.notice ? '<strong class="draft-notice" lang="en">' + escapeHtml(item.notice) + '</strong>' : '') + '<h2>' + escapeHtml(item.title) + '</h2><p>' + escapeHtml(item.description) + '</p></a>').join('');
+      results.innerHTML = matches.map((item) => '<a class="search-result" href="' + escapeHtml(item.url) + '"><small>' + escapeHtml(item.kind) + (locale === 'zh' && item.notice ? ' · EN · 未审核' : '') + '</small>' + (item.notice ? '<strong class="draft-notice" lang="en">' + escapeHtml(item.notice) + '</strong>' : '') + '<h2>' + escapeHtml((locale === 'zh' && item.zhTitle) || item.title) + '</h2><p>' + escapeHtml(locale === 'zh' && item.zhTitle ? item.title : item.description) + '</p></a>').join('');
       if (q && !matches.length) results.innerHTML = '<div class="empty-state"><span class="empty-mark">⌕</span><div><h2>' + (locale === 'en' ? 'No matching entries' : '没有找到匹配内容') + '</h2><p>' + (locale === 'en' ? 'Try another term or browse the sections.' : '尝试其他关键词，或直接浏览各个栏目。') + '</p></div></div>';
     }
-    fetch('/search-index.json').then((response) => {
+    fetch('/search-index.json', { cache: 'no-cache' }).then((response) => {
       if (!response.ok) throw new Error('Search index request failed');
       return response.json();
     }).then((data) => {

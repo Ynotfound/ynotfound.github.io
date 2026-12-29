@@ -1,4 +1,5 @@
 import type { APIRoute } from 'astro';
+import { zhNoteTitles } from '../lib/noteTitles';
 import { newestFirst, workingDraftNotice } from '../lib/publication';
 import { getCollection } from 'astro:content';
 
@@ -13,7 +14,7 @@ export const GET: APIRoute = async () => {
     getCollection('references', ({ data }) => !data.draft)
   ]);
   const index = [
-    ...notes.sort(newestFirst('notes')).map((entry) => ({ kind: 'NOTE', englishOnly: entry.data.englishOnly, notice: entry.data.workingDraft ? workingDraftNotice : undefined, lang: entry.data.lang, title: entry.data.title, description: entry.data.description, tags: entry.data.tags.join(' '), body: entry.body, url: (entry.data.lang === 'en' ? '/en' : '') + '/notes/' + entry.data.translationKey + '/' })),
+    ...notes.sort(newestFirst('notes')).map((entry) => ({ kind: 'NOTE', zhTitle: zhNoteTitles[entry.data.translationKey], englishOnly: entry.data.englishOnly, notice: entry.data.workingDraft ? workingDraftNotice : undefined, lang: entry.data.lang, title: entry.data.title, description: entry.data.description, tags: entry.data.tags.join(' '), body: entry.body, url: (entry.data.lang === 'en' ? '/en' : '') + '/notes/' + entry.data.translationKey + '/' })),
     ...journal.map((entry) => ({ kind: 'JOURNAL', lang: entry.data.lang, title: entry.data.title, description: entry.data.description, tags: entry.data.tags.join(' '), body: entry.body, url: (entry.data.lang === 'en' ? '/en' : '') + '/journal/' + entry.data.translationKey + '/' })),
     ...research.map((entry) => ({ kind: 'RESEARCH', lang: entry.data.lang, title: entry.data.title, description: entry.data.description, tags: entry.data.tags.join(' '), body: entry.body, url: (entry.data.lang === 'en' ? '/en' : '') + '/research/' + entry.data.translationKey + '/' })),
     ...researchUpdates.map((entry) => ({ kind: 'RESEARCH UPDATE', lang: entry.data.lang, title: entry.data.title, description: entry.data.description, tags: entry.data.tags.join(' '), body: entry.body, url: (entry.data.lang === 'en' ? '/en' : '') + '/research/' + entry.data.projectKey + '/#update-' + entry.data.translationKey })),

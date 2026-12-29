@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import { newestFirst, workingDraftNotice } from '../lib/publication';
+import { zhNoteTitles } from '../lib/noteTitles';
+const drafts = (await getCollection('notes', ({ data }) =>
+  data.workingDraft && !data.draft && data.lang === 'en'
+)).sort(newestFirst('notes'));
+---
+<section class="working-list" id="working-drafts" aria-labelledby="working-heading">
+  <h2 id="working-heading">英文研究工作稿 · {drafts.length} 篇</h2>
+  <p>按首次发布日期排列。点击中文题名可读英文正文，全部稿件尚未经过同行评审。</p>
+  <div class="note-list">
+    {drafts.map(({data}) => (
+      <a class="note-row" href={'/en/notes/' + data.translationKey + '/'}>
+        <div>
+          <div class="note-row-meta">未审核 · EN · {data.date.toISOString().slice(0, 10)}</div>
+          <h2>{zhNoteTitles[data.translationKey] || data.title}</h2>
+          <p lang="en">{data.title}</p>
+          <strong class="draft-notice" lang="en">{workingDraftNotice}</strong>
+        </div>
+        <span class="card-arrow">英文正文与 PDF ↗</span>
+      </a>
+    ))}
+  </div>
+</section>
+<style>
+  .working-list { margin: 1.5rem 0 3rem; scroll-margin-top: 6rem; }
+  .working-list > h2 { font: 500 23px/1.5 var(--display); margin: 0; }
+  .working-list > p { color: var(--muted); font-size: 14px; line-height: 1.7; margin: .4rem 0 1rem; }
+  .note-row-meta { margin-bottom: .4rem; font-size: 12px; }
+  .note-row p { font: 15px/1.4 Georgia,serif; }
+  .draft-notice { margin-bottom: 0; }
+</style>

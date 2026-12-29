@@ -1,4 +1,5 @@
 ---
+import { zhNoteTitles } from '../lib/noteTitles';
 import { workingDraftNotice } from '../lib/publication';
 import { getCollection } from 'astro:content';
 import { firstPublished, newestFirst } from '../lib/publication';
@@ -26,12 +27,12 @@ const date = notes[0] && firstPublished('notes', notes[0].data).toISOString().sl
     {!guideOnly && <ul>
       {visible.map(({data}) => (
         <li><a lang="en" href={'/en/notes/' + data.translationKey + '/'}>
-          <span>{data.title}{data.workingDraft && <strong class="draft-notice">{workingDraftNotice}</strong>}</span><span aria-hidden="true">↗</span>
+          <span>{zh && zhNoteTitles[data.translationKey] ? <span lang="zh-CN">{zhNoteTitles[data.translationKey]} · EN</span> : data.title}{data.workingDraft && <strong class="draft-notice">{zh && <span lang="zh-CN">未审核 · </span>}{workingDraftNotice}</strong>}</span><span aria-hidden="true">↗</span>
         </a></li>
       ))}
     </ul>}
-    {!guideOnly && <a class="more" href={zh ? '/notes/#recent' : '/en/notes/'}>
-      {zh ? '查看全部英文笔记' : 'Browse all notes'} →
+    {!guideOnly && <a class="more" href={zh ? '/notes/' : '/en/notes/'}>
+      {zh ? '查看全部工作稿与笔记' : 'Browse all notes'} →
     </a>}
   </section>
 )}
@@ -44,7 +45,7 @@ const date = notes[0] && firstPublished('notes', notes[0].data).toISOString().sl
   ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:.9rem 0 .25rem;gap:0 2rem}
   li{border-top:1px solid var(--line)}
   li a{display:flex;gap:1rem;align-items:center;justify-content:space-between;min-height:46px;padding:.7rem 0;font:16px/1.5 Georgia,serif}
-  li a span:last-child{color:var(--muted)}
+  li a > span:last-child{color:var(--muted)}
   a:hover,a:focus-visible{text-decoration:underline;text-underline-offset:4px}
   @media(max-width:760px){ul{grid-template-columns:1fr}}
 </style>

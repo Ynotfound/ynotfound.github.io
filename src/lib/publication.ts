@@ -46,6 +46,8 @@ record('2026-12-29', 6, 'notes', [
   'comb-compression', 'rust-lookup-benchmark', 'matched-update-scores'
 ]);
 
+record('2026-12-29', 7, 'notes', ['six-loop-qcd-c072']);
+
 export const workingDraftNotice = 'Unreviewed Working Draft — not peer-reviewed; results may change';
 
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);
