@@ -8,6 +8,7 @@ const shared = {
   description: z.string(),
   tags: z.array(z.string()).default([]),
   date: z.coerce.date(),
+  publishedAt: z.coerce.date().optional(),
   draft: z.boolean().default(false)
 };
 const notes = defineCollection({

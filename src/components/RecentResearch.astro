@@ -1,34 +1,35 @@
 ---
 import { getCollection } from 'astro:content';
-interface Props { locale?: 'zh' | 'en'; all?: boolean }
-const { locale = 'zh', all = false } = Astro.props;
+import { firstPublished, newestFirst } from '../lib/publication';
+interface Props { locale?: 'zh' | 'en'; guideOnly?: boolean }
+const { locale = 'zh', guideOnly = false } = Astro.props;
 const zh = locale === 'zh';
 const notes = (await getCollection('notes', ({ data }) =>
   !data.draft && data.lang === 'en' && data.englishOnly
-)).sort((a, b) => b.data.date.getTime() - a.data.date.getTime() || b.data.order - a.data.order);
+)).sort(newestFirst('notes'));
 const guide = (await getCollection('research', ({data}) =>
   !data.draft && data.lang === 'en' && data.translationKey === 'feynman-periods'
 ))[0];
-const visible = all ? notes : notes.slice(0, 6);
-const date = notes[0]?.data.date.toISOString().slice(0, 10);
+const visible = notes.slice(0, 6);
+const date = notes[0] && firstPublished('notes', notes[0].data).toISOString().slice(0, 10);
 ---
 {visible.length > 0 && (
   <section id="recent" aria-labelledby="recent-heading">
     <div class="heading">
-      <h2 id="recent-heading">{zh ? '近期研究与笔记' : 'Recent research and notes'}</h2>
-      <span><time datetime={date}>{date}</time>　/　English</span>
+      <h2 id="recent-heading">{guideOnly ? '英文研究导读' : zh ? '近期研究与笔记' : 'Recent research and notes'}</h2>
+      {!guideOnly && <span><time datetime={date}>{date}</time>　/　English</span>}
     </div>
     {guide && <a class="guide" href="/en/research/feynman-periods/">
       {zh ? '费曼积分与周期 · 英文研究导读' : 'Feynman integrals and periods · Research guide'} ↗
     </a>}
-    <ul>
+    {!guideOnly && <ul>
       {visible.map(({data}) => (
         <li><a lang="en" href={'/en/notes/' + data.translationKey + '/'}>
           <span>{data.title}</span><span aria-hidden="true">↗</span>
         </a></li>
       ))}
-    </ul>
-    {!all && <a class="more" href={zh ? '/notes/#recent' : '/en/notes/'}>
+    </ul>}
+    {!guideOnly && <a class="more" href={zh ? '/notes/#recent' : '/en/notes/'}>
       {zh ? '查看全部英文笔记' : 'Browse all notes'} →
     </a>}
   </section>

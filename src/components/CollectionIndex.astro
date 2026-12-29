@@ -29,13 +29,13 @@ const actionLabelDefault = locale === 'en' ? 'Open entry ↗' : '查看详情 �
     {entries.length ? (
       variant === 'list' ? (
         <div class="note-list">
-          {entries.map((entry) => <a class="note-row" href={basePath + entry.data.translationKey + '/'}>
+          {entries.map((entry) => <a class="note-row" lang={entry.data.lang} href={(locale === 'zh' && entry.data.lang === 'en' ? '/en' : '') + basePath + entry.data.translationKey + '/'}>
             <div>
-              <div class="note-row-meta">{entry.data.category || entry.data.kind || entry.data.status} {dateLabel(entry.data.date) && '· ' + dateLabel(entry.data.date)}</div>
+              <div class="note-row-meta">{locale === 'zh' && entry.data.lang === 'en' && 'English · '}{entry.data.category || entry.data.kind || entry.data.status} {dateLabel(entry.data.date) && '· ' + dateLabel(entry.data.date)}</div>
               <h2>{entry.data.title}</h2><p>{entry.data.description}</p>
               {entry.data.tags?.length > 0 && <div class="card-tags">{entry.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>}
             </div>
-            <span class="card-arrow">{actionLabelDefault}</span>
+            <span class="card-arrow">{locale === 'zh' && entry.data.lang === 'en' ? 'Read in English ↗' : actionLabelDefault}</span>
           </a>)}
         </div>
       ) : (
