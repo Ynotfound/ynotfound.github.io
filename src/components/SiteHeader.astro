@@ -1,6 +1,6 @@
 ---
-interface Props { active?: string; locale?: 'zh' | 'en'; languageTarget: string; }
-const { active = '', locale = 'zh', languageTarget } = Astro.props;
+interface Props { active?: string; locale?: 'zh' | 'en'; languageTarget: string; englishOnly?: boolean; }
+const { active = '', locale = 'zh', languageTarget, englishOnly = false } = Astro.props;
 const prefix = locale === 'en' ? '/en' : '';
 const links = [
   { key: 'research', href: '/research/', zh: '研究', en: 'Research' },
@@ -30,7 +30,7 @@ const links = [
     </nav>
     <div class="header-tools">
       <a class="header-icon" href={prefix + '/search/'} aria-label="Search" title="Search">⌕</a>
-      <button class="header-icon" type="button" data-lang-toggle data-target={languageTarget} aria-label={locale === 'en' ? '切换到中文' : 'Switch to English'}>{locale === 'en' ? '中' : 'EN'}</button>
+      <button class="header-icon" type="button" data-lang-toggle data-target={languageTarget} title={englishOnly ? 'Open Chinese notes index' : undefined} aria-label={englishOnly ? 'Open Chinese notes index' : locale === 'en' ? '切换到中文' : 'Switch to English'}>{locale === 'en' ? '中' : 'EN'}</button>
       <button class="header-icon" type="button" data-theme-toggle aria-label="Switch theme">☾</button>
       <button class="menu-toggle" type="button" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open navigation">☰</button>
     </div>

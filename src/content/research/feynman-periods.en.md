@@ -7,7 +7,7 @@ category: MATHEMATICAL PHYSICS
 status: active
 tags: [Feynman periods, Graph geometry, Picard-Fuchs, Renormalization]
 date: 2026-11-12
-updated: 2026-11-12
+updated: 2026-12-29
 featured: true
 draft: false
 ---
@@ -25,6 +25,16 @@ Build testable connections from Feynman-graph topology to parametric geometry an
 
 ## Methods and evidence standards
 
-The main physical setting is four dimensions and the (D=4-epsilon) expansion, while retaining structures that may extend to general dimension. Every result should record its definitions, assumptions, derivation, independent checks and unresolved gaps. Numerical evidence is useful for discovery and testing, but it is not a substitute for a general proof.
+The main physical setting is four dimensions and the $D=4-\epsilon$ expansion, while retaining structures that may extend to general dimension. Every result should record its definitions, assumptions, derivation, independent checks and unresolved gaps. Numerical evidence is useful for discovery and testing, but it is not a substitute for a general proof.
 
-Manuscripts, classification tables, LaTeX sources and computational certificates are collected in YuPhysics. The computational toolchain is documented in HyperlogProcedures_Rewrite.
+## Which edition should I read?
+
+**13 October 2026 · Working manuscript.** The [English main text and supplement](/en/publications/visible-structures-renormalization/) form one working paper. A [Chinese comparison edition](/publications/visible-structures-renormalization/) is also available. One question to follow through the paper is how to tell whether a particular integration contour produces a nonzero jump at a threshold.
+
+**14 October · Research collection.** The [13-page classification table](https://github.com/Ynotfound/YuPhysics/blob/8513d3ff28edb2d3efd8ad5d8dc69a5c5426847f/feynman-periods/research/manuscripts/GRAPH_FAMILY_CLASSIFICATION.pdf) lists assumptions, evidence and gaps for individual examples. To trace an argument, follow one example into the [191-page structural manuscript](https://github.com/Ynotfound/YuPhysics/blob/8513d3ff28edb2d3efd8ad5d8dc69a5c5426847f/feynman-periods/research/manuscripts/UNIFIED_STRUCTURE_THEOREM.pdf). For connections across topics, see the [329-page unified volume](https://github.com/Ynotfound/YuPhysics/blob/8513d3ff28edb2d3efd8ad5d8dc69a5c5426847f/feynman-periods/research/manuscripts/feynman_periods_research_unified.pdf). The documents overlap. The previous day’s English manuscript includes only some of the later material.
+
+## A worked example
+
+For the two-dimensional banana graph with positive masses, the positive parameter contour passes through a nondegenerate minimum. Two lines give two roots. With three lines, the quadratic approximation to a nearby level set is an ellipse. This local picture determines the leading cut density at the normal threshold. Which other branches appear under continuation along larger paths?
+
+[Follow the derivation and check the determinant](/en/notes/banana-threshold/) · [Edition history](https://github.com/Ynotfound/YuPhysics/blob/8513d3ff28edb2d3efd8ad5d8dc69a5c5426847f/feynman-periods/research/README.md)

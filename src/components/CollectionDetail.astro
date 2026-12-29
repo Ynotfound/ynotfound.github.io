@@ -10,7 +10,7 @@ const doiUrl = data.doi ? 'https://doi.org/' + data.doi : '';
 const arxivUrl = data.arxiv ? 'https://arxiv.org/abs/' + data.arxiv : '';
 const projectNames = data.translationKey ? { [data.translationKey]: data.title } : {};
 ---
-<BaseLayout title={data.title} description={data.description} active={active} locale={locale}>
+<BaseLayout title={data.title} description={data.description} active={active} locale={locale} englishOnly={data.englishOnly}>
   <div class="page-shell">
     <div class="breadcrumbs"><a href={locale === 'en' ? '/en/' : '/'}>{locale === 'en' ? 'Home' : '首页'}</a><span>/</span><a href={basePath}>{sectionLabel}</a><span>/</span>{data.title}</div>
     <div class="article-layout">

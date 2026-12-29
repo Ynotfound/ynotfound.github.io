@@ -3,14 +3,14 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ExcaliburCursor from '../components/ExcaliburCursor.astro';
-interface Props { title: string; description?: string; active?: string; locale?: 'zh' | 'en'; noindex?: boolean; }
-const { title, description = 'Yu Zhehao — Physics, Mathematics and AI.', active = '', locale = 'zh', noindex = false } = Astro.props;
+interface Props { title: string; description?: string; active?: string; locale?: 'zh' | 'en'; noindex?: boolean; englishOnly?: boolean; }
+const { title, description = 'Yu Zhehao — Physics, Mathematics and AI.', active = '', locale = 'zh', noindex = false, englishOnly = false } = Astro.props;
 const canonical = 'https://ynotfound.github.io' + Astro.url.pathname;
 const zhPath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
 const enPath = '/en' + (zhPath === '/' ? '/' : zhPath);
 const alternateZh = 'https://ynotfound.github.io' + zhPath;
 const alternateEn = 'https://ynotfound.github.io' + enPath;
-const languageTarget = locale === 'en' ? zhPath : enPath;
+const languageTarget = englishOnly ? '/notes/' : locale === 'en' ? zhPath : enPath;
 ---
 <!doctype html>
 <html lang={locale === 'en' ? 'en' : 'zh-CN'} data-theme="light">
@@ -26,9 +26,9 @@ const languageTarget = locale === 'en' ? zhPath : enPath;
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locale === 'en' ? 'en_US' : 'zh_CN'} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="zh-CN" href={alternateZh} />
+    {!englishOnly && <link rel="alternate" hreflang="zh-CN" href={alternateZh} />}
     <link rel="alternate" hreflang="en" href={alternateEn} />
-    <link rel="alternate" hreflang="x-default" href={alternateZh} />
+    <link rel="alternate" hreflang="x-default" href={englishOnly ? alternateEn : alternateZh} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title} · Yu Zhehao</title>
     <script is:inline>
@@ -41,7 +41,7 @@ const languageTarget = locale === 'en' ? zhPath : enPath;
   </head>
   <body>
     <a class="skip-link" href="#main-content">{locale === 'en' ? 'Skip to content' : '跳转到正文'}</a>
-    <SiteHeader active={active} locale={locale} languageTarget={languageTarget} />
+    <SiteHeader active={active} locale={locale} languageTarget={languageTarget} englishOnly={englishOnly} />
     <main id="main-content"><slot /></main>
     <SiteFooter locale={locale} />
     <ExcaliburCursor />

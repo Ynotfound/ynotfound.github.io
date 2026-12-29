@@ -12,7 +12,7 @@ const shared = {
 };
 const notes = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/notes' }),
-  schema: z.object({ ...shared, category: z.string(), updated: z.coerce.date().optional(), order: z.number().default(100) })
+  schema: z.object({ ...shared, category: z.string(), updated: z.coerce.date().optional(), order: z.number().default(100), englishOnly: z.boolean().default(false) })
 });
 const journal = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/journal' }),
