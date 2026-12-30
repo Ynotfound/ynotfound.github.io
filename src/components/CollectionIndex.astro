@@ -1,6 +1,6 @@
 ---
 import { zhNoteTitles } from '../lib/noteTitles';
-import { workingDraftNotice } from '../lib/publication';
+import { draftNotice } from '../lib/publication';
 import BaseLayout from '../layouts/BaseLayout.astro';
 interface Props {
   title: string; description: string; kicker: string; active: string;
@@ -33,14 +33,14 @@ const actionLabelDefault = locale === 'en' ? 'Open entry ↗' : '查看详情 �
         <div class="note-list">
           {entries.map((entry) => <a class="note-row" lang={entry.data.lang} href={(locale === 'zh' && entry.data.lang === 'en' ? '/en' : '') + basePath + entry.data.translationKey + '/'}>
             <div>
-              <div class="note-row-meta">{locale === 'zh' && entry.data.lang === 'en' && (entry.data.workingDraft ? '未审核 · EN · ' : 'English · ')}{entry.data.category || entry.data.kind || entry.data.status} {dateLabel(entry.data.date) && '· ' + dateLabel(entry.data.date)}</div>
-              {entry.data.workingDraft && <strong class="draft-notice" lang="en">{workingDraftNotice}</strong>}
+              <div class="note-row-meta">{locale === 'zh' && entry.data.lang === 'en' && (entry.data.machineTranslated ? 'EN · ' : entry.data.workingDraft ? '未审核 · EN · ' : 'English · ')}{entry.data.category || entry.data.kind || entry.data.status} {dateLabel(entry.data.date) && '· ' + dateLabel(entry.data.date)}</div>
+              {entry.data.workingDraft && <strong class="draft-notice" lang="en">{draftNotice(entry.data.machineTranslated, locale === 'zh')}</strong>}
               {locale === 'zh' && zhNoteTitles[entry.data.translationKey] ? (
                 <><h2 lang="zh-CN">{zhNoteTitles[entry.data.translationKey]}</h2><p lang="en">{entry.data.title}</p></>
               ) : <><h2>{entry.data.title}</h2><p>{entry.data.description}</p></>}
               {entry.data.tags?.length > 0 && <div class="card-tags">{entry.data.tags.map((tag: string) => <span class="tag">{tag}</span>)}</div>}
             </div>
-            <span class="card-arrow" lang={locale}>{locale === 'zh' && entry.data.lang === 'en' ? '英文正文与 PDF ↗' : actionLabelDefault}</span>
+            <span class="card-arrow" lang={locale}>{locale === 'zh' && entry.data.lang === 'en' ? (entry.data.machineTranslated ? '分册导读与全文 PDF ↗' : '英文正文与 PDF ↗') : actionLabelDefault}</span>
           </a>)}
         </div>
       ) : (

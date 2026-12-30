@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { newestFirst, workingDraftNotice } from '../lib/publication';
+import { newestFirst, draftNotice } from '../lib/publication';
 import { zhNoteTitles } from '../lib/noteTitles';
 const drafts = (await getCollection('notes', ({ data }) =>
   data.workingDraft && !data.draft && data.lang === 'en'
@@ -13,12 +13,12 @@ const drafts = (await getCollection('notes', ({ data }) =>
     {drafts.map(({data}) => (
       <a class="note-row" href={'/en/notes/' + data.translationKey + '/'}>
         <div>
-          <div class="note-row-meta">未审核 · EN · {data.date.toISOString().slice(0, 10)}</div>
+          <div class="note-row-meta">{!data.machineTranslated && '未审核 · '}EN · {data.date.toISOString().slice(0, 10)}</div>
           <h2>{zhNoteTitles[data.translationKey] || data.title}</h2>
           <p lang="en">{data.title}</p>
-          <strong class="draft-notice" lang="en">{workingDraftNotice}</strong>
+          <strong class="draft-notice" lang="en">{draftNotice(data.machineTranslated, true)}</strong>
         </div>
-        <span class="card-arrow">英文正文与 PDF ↗</span>
+        <span class="card-arrow">{data.machineTranslated ? '分册导读与全文 PDF ↗' : '英文正文与 PDF ↗'}</span>
       </a>
     ))}
   </div>

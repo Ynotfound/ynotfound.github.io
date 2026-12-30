@@ -64,7 +64,17 @@ record('2026-12-29', 8, 'notes', [
 
 record('2026-12-30', 9, 'notes', ['physical-periods-expanded', 'marked-box']);
 
+// One release in source order, with P01 first.
+record('2026-12-30', 10, 'notes', Array.from({ length: 55 }, (_, i) =>
+  'physical-periods-p' + String(i + 1).padStart(2, '0')
+));
+
 export const workingDraftNotice = 'Unreviewed Working Draft — not peer-reviewed; results may change';
+
+export function draftNotice(translated = false, zh = false) {
+  const label = zh ? '机器辅助翻译 · 未审核 · ' : 'Machine-assisted translation · ';
+  return (translated ? label : '') + workingDraftNotice;
+}
 
 const release = (section: string, item: Article) => releases.get(section + '/' + item.translationKey);
 export function firstPublished(section: string, item: Article) {

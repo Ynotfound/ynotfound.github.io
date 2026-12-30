@@ -7,10 +7,92 @@ category: MATHEMATICAL PHYSICS
 status: active
 tags: [Feynman periods, Graph geometry, Picard-Fuchs, Renormalization]
 date: 2026-11-12
-updated: 2026-12-29
+updated: 2026-12-30
 featured: true
 draft: false
 ---
+
+## Full working translation
+
+**Machine-assisted translation · Unreviewed Working Draft — not peer-reviewed; results may change**
+
+*Physical periods of Feynman graphs* follows a question from graph geometry to measurement. Which period directions survive the numerator, the sum over channels and the final integration? The 55 volumes follow the Chinese manuscript in source order, through the version preceding §5.30. The [89-page reading edition](/en/notes/physical-periods-expanded/) offers a shorter route.
+
+Each title opens a reading guide. The PDF beside it contains the full volume. Together the volumes span 4,105 pages with 2,247 section bookmarks in addition to the volume titles. The translation can misstate signs, quantifiers, technical terms or the scope of a proof. Check the original before relying on a claim. Scripts and source attachments are outside this edition.
+
+
+### Graph operations, reductions and the physical kernel
+
+- [P01 · The physical kernel, graph operations and recursive reduction](/en/notes/physical-periods-p01/) · [PDF, 79 pages](/papers/physical-periods-p01.pdf)
+- [P02 · Proofs and original graph certificates](/en/notes/physical-periods-p02/) · [PDF, 60 pages](/papers/physical-periods-p02.pdf)
+- [P03 · Higher coefficients in the equal-mass NPB family](/en/notes/physical-periods-p03/) · [PDF, 55 pages](/papers/physical-periods-p03.pdf)
+- [P04 · Argument fields and transport between branches](/en/notes/physical-periods-p04/) · [PDF, 63 pages](/papers/physical-periods-p04.pdf)
+- [P05 · From six propagators to seven](/en/notes/physical-periods-p05/) · [PDF, 76 pages](/papers/physical-periods-p05.pdf)
+- [P06 · Common contractions and admissible weights](/en/notes/physical-periods-p06/) · [PDF, 83 pages](/papers/physical-periods-p06.pdf)
+- [P07 · Crossing maps and mass deformations](/en/notes/physical-periods-p07/) · [PDF, 96 pages](/papers/physical-periods-p07.pdf)
+- [P08 · From physical inputs to a measured amplitude](/en/notes/physical-periods-p08/) · [PDF, 62 pages](/papers/physical-periods-p08.pdf)
+- [P09 · Chord diagrams and the scalar dictionary](/en/notes/physical-periods-p09/) · [PDF, 70 pages](/papers/physical-periods-p09.pdf)
+- [P10 · Physical endpoints, numerator lifts and graph obstructions](/en/notes/physical-periods-p10/) · [PDF, 123 pages](/papers/physical-periods-p10.pdf)
+
+### Cuts and the reduction of numerator integrals
+
+- [P11 · Subtracted sunrise and weighted phase space](/en/notes/physical-periods-p11/) · [PDF, 44 pages](/papers/physical-periods-p11.pdf)
+- [P12 · Two-point blocks and line openings](/en/notes/physical-periods-p12/) · [PDF, 60 pages](/papers/physical-periods-p12.pdf)
+- [P13 · Physical cuts and the numerator space of trees](/en/notes/physical-periods-p13/) · [PDF, 55 pages](/papers/physical-periods-p13.pdf)
+- [P14 · Exchange lines and radial contact terms](/en/notes/physical-periods-p14/) · [PDF, 35 pages](/papers/physical-periods-p14.pdf)
+- [P15 · Seven-line numerator reduction](/en/notes/physical-periods-p15/) · [PDF, 48 pages](/papers/physical-periods-p15.pdf)
+- [P16 · Two-parameter sums and mixed heavy edges](/en/notes/physical-periods-p16/) · [PDF, 49 pages](/papers/physical-periods-p16.pdf)
+- [P17 · Massive triangular contacts at fixed angle](/en/notes/physical-periods-p17/) · [PDF, 69 pages](/papers/physical-periods-p17.pdf)
+- [P18 · Five-line representatives of contact terms](/en/notes/physical-periods-p18/) · [PDF, 53 pages](/papers/physical-periods-p18.pdf)
+- [P19 · NPB contacts and the missing-corner sums](/en/notes/physical-periods-p19/) · [PDF, 109 pages](/papers/physical-periods-p19.pdf)
+- [P20 · Double-zero kinematics and raised powers](/en/notes/physical-periods-p20/) · [PDF, 55 pages](/papers/physical-periods-p20.pdf)
+
+### Coefficients, thresholds and measured rates
+
+- [P21 · The physical remainder after a heavy deletion](/en/notes/physical-periods-p21/) · [PDF, 84 pages](/papers/physical-periods-p21.pdf)
+- [P22 · Four-dimensional blocks and common sources](/en/notes/physical-periods-p22/) · [PDF, 54 pages](/papers/physical-periods-p22.pdf)
+- [P23 · Parameter elimination and the assembly of coefficients](/en/notes/physical-periods-p23/) · [PDF, 44 pages](/papers/physical-periods-p23.pdf)
+- [P24 · Endpoint matching and the dimension-shift matrix](/en/notes/physical-periods-p24/) · [PDF, 101 pages](/papers/physical-periods-p24.pdf)
+- [P25 · Right-angle data and tensor conventions](/en/notes/physical-periods-p25/) · [PDF, 93 pages](/papers/physical-periods-p25.pdf)
+- [P26 · Banana periods, subtractions and critical observables](/en/notes/physical-periods-p26/) · [PDF, 62 pages](/papers/physical-periods-p26.pdf)
+- [P27 · Four-particle rates and angular projections](/en/notes/physical-periods-p27/) · [PDF, 45 pages](/papers/physical-periods-p27.pdf)
+- [P28 · Paired sources and weighted final states](/en/notes/physical-periods-p28/) · [PDF, 56 pages](/papers/physical-periods-p28.pdf)
+- [P29 · From exchange spectra to energy-dependent measurements](/en/notes/physical-periods-p29/) · [PDF, 109 pages](/papers/physical-periods-p29.pdf)
+- [P30 · Triangle exchange, crossed weights and scale kernels](/en/notes/physical-periods-p30/) · [PDF, 110 pages](/papers/physical-periods-p30.pdf)
+
+### Beam geometry, helicities and angular measurements
+
+- [P31 · Forward cuts and the geometry of Compton beams](/en/notes/physical-periods-p31/) · [PDF, 47 pages](/papers/physical-periods-p31.pdf)
+- [P32 · The normal cut, ordered traces and moving endpoints](/en/notes/physical-periods-p32/) · [PDF, 58 pages](/papers/physical-periods-p32.pdf)
+- [P33 · Vector QED, mixed helicities and threshold matching](/en/notes/physical-periods-p33/) · [PDF, 131 pages](/papers/physical-periods-p33.pdf)
+- [P34 · The physical light cut and angular bins](/en/notes/physical-periods-p34/) · [PDF, 106 pages](/papers/physical-periods-p34.pdf)
+- [P35 · Seven numerators and the uncut reconstruction](/en/notes/physical-periods-p35/) · [PDF, 72 pages](/papers/physical-periods-p35.pdf)
+- [P36 · Marked edges and angular level sets](/en/notes/physical-periods-p36/) · [PDF, 68 pages](/papers/physical-periods-p36.pdf)
+- [P37 · Eight helicity slots and the ordinary direction](/en/notes/physical-periods-p37/) · [PDF, 66 pages](/papers/physical-periods-p37.pdf)
+- [P38 · Division points and spectral primitives](/en/notes/physical-periods-p38/) · [PDF, 142 pages](/papers/physical-periods-p38.pdf)
+- [P39 · Marked returns and seven-line kernels](/en/notes/physical-periods-p39/) · [PDF, 68 pages](/papers/physical-periods-p39.pdf)
+- [P40 · Infrared conditions and polarized interference](/en/notes/physical-periods-p40/) · [PDF, 74 pages](/papers/physical-periods-p40.pdf)
+
+### Angular response, masses and crossed cuts
+
+- [P41 · Preparation matrices and angular response](/en/notes/physical-periods-p41/) · [PDF, 79 pages](/papers/physical-periods-p41.pdf)
+- [P42 · Special angles, forward data and simultaneous primitives](/en/notes/physical-periods-p42/) · [PDF, 97 pages](/papers/physical-periods-p42.pdf)
+- [P43 · The central NPA quadratic and crossed cuts](/en/notes/physical-periods-p43/) · [PDF, 72 pages](/papers/physical-periods-p43.pdf)
+- [P44 · Mass-dependent reconstruction and threshold transport](/en/notes/physical-periods-p44/) · [PDF, 82 pages](/papers/physical-periods-p44.pdf)
+- [P45 · Channel and angle tests in the NPA and NPB families](/en/notes/physical-periods-p45/) · [PDF, 64 pages](/papers/physical-periods-p45.pdf)
+- [P46 · Scalar and numerator directions in NPB](/en/notes/physical-periods-p46/) · [PDF, 73 pages](/papers/physical-periods-p46.pdf)
+- [P47 · Labelled paths, mass assignments and rank](/en/notes/physical-periods-p47/) · [PDF, 86 pages](/papers/physical-periods-p47.pdf)
+- [P48 · Crossed cuts and equal-mass specializations](/en/notes/physical-periods-p48/) · [PDF, 80 pages](/papers/physical-periods-p48.pdf)
+- [P49 · Upper nodes, corners and fixed-energy scans](/en/notes/physical-periods-p49/) · [PDF, 83 pages](/papers/physical-periods-p49.pdf)
+- [P50 · Mass-ratio scans and moving thresholds](/en/notes/physical-periods-p50/) · [PDF, 87 pages](/papers/physical-periods-p50.pdf)
+
+### Box boundaries, spectral sums and reconstruction
+
+- [P51 · Four-corner functions and mixed angular weights](/en/notes/physical-periods-p51/) · [PDF, 80 pages](/papers/physical-periods-p51.pdf)
+- [P52 · Box boundary data and mass curves](/en/notes/physical-periods-p52/) · [PDF, 84 pages](/papers/physical-periods-p52.pdf)
+- [P53 · Threshold asymptotics on real branches](/en/notes/physical-periods-p53/) · [PDF, 90 pages](/papers/physical-periods-p53.pdf)
+- [P54 · Spectral sum rules and mass returns](/en/notes/physical-periods-p54/) · [PDF, 86 pages](/papers/physical-periods-p54.pdf)
+- [P55 · Two windows, the eight slots and the final uncut reconstruction](/en/notes/physical-periods-p55/) · [PDF, 28 pages](/papers/physical-periods-p55.pdf)
 
 ## Physical periods of Feynman graphs
 

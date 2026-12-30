@@ -1,6 +1,6 @@
 ---
 import { zhNoteTitles } from '../lib/noteTitles';
-import { workingDraftNotice } from '../lib/publication';
+import { draftNotice } from '../lib/publication';
 import { getCollection } from 'astro:content';
 import { firstPublished, newestFirst } from '../lib/publication';
 interface Props { locale?: 'zh' | 'en'; guideOnly?: boolean }
@@ -25,13 +25,16 @@ const date = notes[0] && firstPublished('notes', notes[0].data).toISOString().sl
       {zh ? '费曼积分与周期 · 英文研究导读' : 'Feynman integrals and periods · Research guide'} ↗
     </a>}
     <div class="volume">
+      <a class="guide" href="/en/research/feynman-periods/#full-working-translation">{zh ? '费曼图的物理周期 · 英文全 55 册目录与 PDF（机器辅助翻译 · 未审核）' : 'Physical periods of Feynman graphs · All 55 volumes and PDFs (machine-assisted translation · unreviewed)'} ↗</a>
+    </div>
+    <div class="volume">
       <a class="guide" href="/en/research/feynman-periods/#physical-periods-of-feynman-graphs">{zh ? '费曼图的物理周期 · 英文系列（未审核）' : 'Physical periods of Feynman graphs · unreviewed series'}</a>
       <a class="guide" href="/papers/physical-periods-expanded.pdf">{zh ? '扩充合订本 · 89 页 PDF' : 'Expanded PDF · 89 pages'} ↗</a>
     </div>
     {!guideOnly && <ul>
       {visible.map(({data}) => (
         <li><a lang="en" href={'/en/notes/' + data.translationKey + '/'}>
-          <span>{zh && zhNoteTitles[data.translationKey] ? <span lang="zh-CN">{zhNoteTitles[data.translationKey]} · EN</span> : data.title}{data.workingDraft && <strong class="draft-notice">{zh && <span lang="zh-CN">未审核 · </span>}{workingDraftNotice}</strong>}</span><span aria-hidden="true">↗</span>
+          <span>{zh && zhNoteTitles[data.translationKey] ? <span lang="zh-CN">{zhNoteTitles[data.translationKey]} · EN</span> : data.title}{data.workingDraft && <strong class="draft-notice">{zh && !data.machineTranslated && <span lang="zh-CN">未审核 · </span>}{draftNotice(data.machineTranslated, zh)}</strong>}</span><span aria-hidden="true">↗</span>
         </a></li>
       ))}
     </ul>}

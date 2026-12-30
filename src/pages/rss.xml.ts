@@ -1,4 +1,4 @@
-import { firstPublished, comparePublications, workingDraftNotice } from '../lib/publication';
+import { firstPublished, comparePublications, draftNotice } from '../lib/publication';
 import type { APIRoute } from 'astro';
 import { getCollection } from 'astro:content';
 
@@ -16,7 +16,7 @@ export const GET: APIRoute = async () => {
     getCollection('projects', ({ data }) => !data.draft)
   ]);
   const entries = [
-    ...notes.map((entry) => ({ ...entry.data, description: (entry.data.workingDraft ? workingDraftNotice + '. ' : '') + entry.data.description, route: 'notes/' + entry.data.translationKey + '/', kind: 'NOTE' })),
+    ...notes.map((entry) => ({ ...entry.data, description: (entry.data.workingDraft ? draftNotice(entry.data.machineTranslated) + '. ' : '') + entry.data.description, route: 'notes/' + entry.data.translationKey + '/', kind: 'NOTE' })),
     ...journal.map((entry) => ({ ...entry.data, route: 'journal/' + entry.data.translationKey + '/', kind: 'JOURNAL' })),
     ...research.map((entry) => ({ ...entry.data, route: 'research/' + entry.data.translationKey + '/', kind: 'RESEARCH' })),
     ...researchUpdates.map((entry) => ({ ...entry.data, route: 'research/' + entry.data.projectKey + '/#update-' + entry.data.translationKey, kind: 'RESEARCH UPDATE' })),
