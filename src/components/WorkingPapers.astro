@@ -9,7 +9,9 @@ const papers = [
     slug: 'off-shell-qcd-vertex-cancellations',
     title: 'All-Order Cancellations and Compact-Support Moment Representations in Off-Shell QCD Vertices',
     zhTitle: '离壳 QCD 顶角的全阶相消与紧支撑矩表示',
-    date: '2027-01-01', edition: 1, pages: 11,
+    date: '2027-01-01', updated: '2027-01-02', edition: 2, pages: 13,
+    revision: 'Adds a direct fixed-radius proof of Theorem 4.1 on the three-sphere and expands the virtuality-derivative argument.',
+    revisionZh: '补充定理 4.1 在三维球面上的固定半径直接证明，展开虚度导数的推导。',
     abstract: 'A mixed difference in virtuality and angle isolates a compact interval of gluon momenta in a scalar–tensor vertex combination. The resulting moment representation determines the convergence radius and large-order behaviour. Strict positivity of the whole sequence requires a positive scale shift. At zero shift all odd moments vanish.',
     scope: 'Massless Landau-gauge QCD, Born projection and leading flavour only. This cancellation does not establish the absence of renormalons in full QCD.',
     scopeZh: '仅适用于无质量朗道规范下的 Born 投影和最高味数项。相消结论不能推广为完整 QCD 中不存在重整子。',
@@ -20,7 +22,9 @@ const papers = [
     slug: 'seven-loop-on-leading-twist',
     title: 'Seven-Loop Leading-Twist Anomalous Dimensions in the O(N) Model',
     zhTitle: 'O(N) 模型中领头扭度算符的七圈反常维数',
-    date: '2027-01-01', edition: 1, pages: 18,
+    date: '2027-01-01', updated: '2027-01-02', edition: 2, pages: 19,
+    revision: 'Separates the four complete seven-loop channels from the conditional high-weight extension and documents the held-out spin-5 and spin-6 checks.',
+    revisionZh: '区分完整计算的四个七圈通道与有条件的高权重推广，补充自旋 5、6 的留出检验。',
     abstract: 'The calculation gives finite-N minimal-subtraction anomalous dimensions and Wilson–Fisher expansions for the S4, T2, T4 and A3 bilinear channels through seven loops. The paper studies the rotational correction in the Ising model and identifies cancellations among high-weight coefficients after normalization.',
     scope: 'The arbitrary-spin extension is conditional. Hashes matched for 288 FORM input/output pairs. This checks archive integrity only. The download contains coefficient tables and checks 1–9, excluding the raw integration archive.',
     scopeZh: '任意自旋推广仍依赖未证恒等式。288 组 FORM 输入与输出的哈希比对仅验证档案完整性。附件含系数表和第 1–9 项检查，不含原始积分档案。',
@@ -31,8 +35,10 @@ const papers = [
     slug: 'all-order-ri-smom-matching',
     title: 'All-Order Leading-Flavour RI/SMOM Matching in Massless QCD',
     zhTitle: '无质量 QCD 中 RI/SMOM 匹配的全阶最高味数项',
-    date: '2027-01-01', edition: 1, pages: 13,
-    abstract: 'Mellin kernels and local counterterms give generating functions for six quark-bilinear matching factors in two non-exceptional momentum-subtraction schemes. The formulas retain the Euclidean angle and scale. At the symmetric point they yield a finite recurrence and explicit coefficient tables through ten loops.',
+    date: '2027-01-01', updated: '2027-01-02', edition: 2, pages: 14,
+    revision: 'Distinguishes the five vertex-dependent factors from the established quark-field result and clarifies the comparison with Grozin.',
+    revisionZh: '区分五个顶角相关因子与已知的夸克场因子，补充同 Grozin 结果的对照。',
+    abstract: 'Mellin kernels and local counterterms give generating functions for five vertex-dependent matching factors in two non-exceptional momentum-subtraction schemes. The ordinary quark-field factor is included as a known result. The formulas retain the Euclidean angle and scale. At the symmetric point they yield a finite recurrence and explicit coefficient tables through ten loops.',
     scope: 'Massless Landau gauge and the leading flavour power at each loop order. The paper compares a separate dimensionally regulated triangle calculation through five loops.',
     scopeZh: '限于无质量朗道规范下每圈的最高味数幂。稿中以独立的维数正规化三角图计算对照至五圈。',
     change: 'Includes the symmetric-point tables and the six-sector triangle check.',
@@ -42,10 +48,12 @@ const papers = [
     slug: 'two-terminal-context-numerator-kernel',
     title: 'Context Equivalence and Numerator-Kernel Rank Theorems for Two-Terminal Feynman Graph Blocks',
     zhTitle: '两端费曼图块的上下文等价与分子核秩定理',
-    date: '2027-01-01', edition: 1, pages: 45,
-    abstract: 'Which data of a two-terminal subgraph determine whether a numerator integrates to zero or belongs to an ordinary function class after insertion? The proposed criterion compares normalized momentum moments near zero. For a subdivided graph family the paper derives separate ranks for the two kernels and a rule for restricted numerator tables.',
-    scope: 'Convergent positive-mass blocks in four dimensions. The rank theorem has generic-mass hypotheses. Independent proof review is pending. Finite graph tests address examples only.',
-    scopeZh: '限于四维、正质量、严格收敛的图块。秩定理有一般质量条件。证明待独立审查，有限图计算仅检验算例。',
+    date: '2027-01-01', updated: '2027-01-02', edition: 2, pages: 46,
+    revision: 'States the even-cut hypothesis in Theorem 4.4 and the column-subset corollary. The revised script clarifies the conditional checks for K1 and K2.',
+    revisionZh: '定理 4.4 与选列推论明示偶数割的相交假设，修订脚本说明 K1、K2 的条件性检验。',
+    abstract: 'Which data of a two-terminal subgraph determine whether a numerator integrates to zero or belongs to an ordinary function class after insertion? The proposed criterion compares normalized momentum moments near zero. For a subdivided graph family the proposed ranks and the rule for restricted numerator tables depend on an intersection hypothesis for even cuts.',
+    scope: 'Convergent positive-mass blocks in four dimensions. Theorem 4.4 assumes generic masses and the open even-cut hypothesis. Independent proof review is pending.',
+    scopeZh: '限于四维、正质量、严格收敛的图块。定理 4.4 限于一般质量，依赖尚未证明的偶数割相交假设。证明待独立审查。',
     change: 'Includes the technical appendix, composition rules and counterexamples.',
     changeZh: '含技术附录、组合规则与反例。'
   },
@@ -53,7 +61,9 @@ const papers = [
     slug: 'higgs-finite-top-leading-flavour',
     title: 'Exact All-Order Maximal Light-Flavour Corrections to the Finite-Top-Mass Inclusive Higgs Decay Width',
     zhTitle: '有限顶夸克质量下希格斯包容衰变宽度的全阶最高轻味数修正',
-    date: '2027-01-01', edition: 1, pages: 20,
+    date: '2027-01-01', updated: '2027-01-02', edition: 2, pages: 21,
+    revision: 'Expands the analysis of the regulator limit and adds a symbolic comparison with the heavy-top coefficient in Baikov and Chetyrkin (2006), Eq. (11).',
+    revisionZh: '补充正规化参数取极限的论证，新增与 Baikov 和 Chetyrkin（2006）式（11）重顶极限系数的符号对照。',
     abstract: 'Below the top-pair threshold, two off-shell top triangles connected by light-quark polarization chains determine the maximal light-flavour power at each relative order. The paper retains both transverse form factors and compares the resulting spectral moments with the heavy-top limit. The quoted fifth-order shift concerns one coefficient of the width.',
     scope: 'Inclusive light hadrons with only the top Yukawa coupling. Independent replication of the full finite-mass calculation is pending.',
     scopeZh: '仅取顶夸克 Yukawa 耦合诱导的轻强子包容宽度。有限质量全套计算待独立复算。',
@@ -74,7 +84,8 @@ const papers = [
   {papers.map(p => (
     <article id={p.slug} aria-labelledby={p.slug + '-title'}>
       <div class="meta">
-        <time datetime={p.date}>{p.date}</time>
+        <span>{zh ? '首发' : 'Published'} <time datetime={p.date}>{p.date}</time></span>
+        <span>{zh ? '更新' : 'Updated'} <time datetime={p.updated}>{p.updated}</time></span>
         <span>{zh ? '网站版' : 'Web edition'} v{p.edition} · EN</span>
         <strong class="draft-notice" lang="en">{notice}</strong>
       </div>
@@ -83,11 +94,12 @@ const papers = [
       <p lang="en" class="abstract">{p.abstract}</p>
       <p class="scope">{zh ? p.scopeZh : p.scope}</p>
       <div class="actions">
-        <a class="button button-primary" href={'/working-papers/'+p.slug+'.pdf'} aria-label={p.title+' PDF'}>PDF · {p.pages} {zh ? '页' : 'pages'} ↗</a>
-        <a class="button button-quiet" href={'/working-papers/'+p.slug+'.zip'} download aria-label={p.title+' ZIP'}>{zh ? '复算附件' : 'Reproduction files'} · ZIP ↓</a>
+        <a class="button button-primary" href={'/working-papers/'+p.slug+'.pdf?v='+p.edition} aria-label={p.title+' PDF'}>PDF · {p.pages} {zh ? '页' : 'pages'} ↗</a>
+        <a class="button button-quiet" href={'/working-papers/'+p.slug+'.zip?v='+p.edition} download aria-label={p.title+' ZIP'}>{zh ? '复算附件' : 'Reproduction files'} · ZIP ↓</a>
         <details>
           <summary>{zh ? '版本记录' : 'Version history'}</summary>
-          <p>{p.date} · {zh ? '首次在本站发布。' : 'First website release. '}{zh ? p.changeZh : p.change}</p>
+          <p><b>v{p.edition} · {p.updated}</b> · {zh ? p.revisionZh : p.revision}</p>
+          <p><b>v1 · {p.date}</b> · {zh ? '首次在本站发布。' : 'First website release. '}{zh ? p.changeZh : p.change}</p>
         </details>
       </div>
     </article>
