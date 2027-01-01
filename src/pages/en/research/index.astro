@@ -1,4 +1,5 @@
 ---
+import WorkingPapers from '../../../components/WorkingPapers.astro';
 import { newestFirst } from '../../../lib/publication';
 import RecentResearch from '../../../components/RecentResearch.astro';
 import { getCollection } from 'astro:content';
@@ -7,5 +8,6 @@ const entries = (await getCollection('research', ({ data }) => !data.draft && da
   .sort(newestFirst('research'));
 ---
 <CollectionIndex title="Research directions" description="Interconnected lines of inquiry. Each programme has its own archive of questions, methods, progress and evidence status." kicker="RESEARCH / PROGRAMMES" active="research" basePath="/en/research/" entries={entries} locale="en" actionHref="/en/research/observatory/" actionLabel="Open research observatory ↗">
+  <WorkingPapers locale="en" />
   <RecentResearch locale="en" />
 </CollectionIndex>

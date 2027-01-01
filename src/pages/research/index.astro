@@ -1,4 +1,5 @@
 ---
+import WorkingPapers from '../../components/WorkingPapers.astro';
 import { newestFirst } from '../../lib/publication';
 import WorkingDraftList from '../../components/WorkingDraftList.astro';
 import { getCollection } from 'astro:content';
@@ -7,6 +8,7 @@ const entries = (await getCollection('research', ({ data }) => !data.draft && da
   .sort(newestFirst('research'));
 ---
 <CollectionIndex title="研究方向" description="几条彼此交汇的探索路径。每个研究专题都有独立档案，记录问题、方法、进展与证据状态。" kicker="RESEARCH / 研究" active="research" basePath="/research/" entries={entries} locale="zh" actionHref="/research/observatory/" actionLabel="进入研究观测站 ↗">
+  <WorkingPapers locale="zh" />
   <p><a href="#programmes">跳到研究方向 ↓</a>　·　<a href="/en/research/feynman-periods/">费曼积分与周期导读（英文）↗</a></p>
   <WorkingDraftList />
 </CollectionIndex>

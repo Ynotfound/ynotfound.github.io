@@ -1,0 +1,117 @@
+---
+interface Props { locale: 'zh' | 'en' }
+const zh = Astro.props.locale === 'zh';
+const notice = 'AI-assisted working draft · Not peer-reviewed';
+// This batch shares a publication date. For ties retain the explicit release
+// order, most recent verified PDF build first. Never sort by filesystem mtime.
+const papers = [
+  {
+    slug: 'off-shell-qcd-vertex-cancellations',
+    title: 'All-Order Cancellations and Compact-Support Moment Representations in Off-Shell QCD Vertices',
+    zhTitle: '离壳 QCD 顶角的全阶相消与紧支撑矩表示',
+    date: '2027-01-01', edition: 1, pages: 11,
+    abstract: 'A mixed difference in virtuality and angle isolates a compact interval of gluon momenta in a scalar–tensor vertex combination. The resulting moment representation determines the convergence radius and large-order behaviour. Strict positivity of the whole sequence requires a positive scale shift. At zero shift all odd moments vanish.',
+    scope: 'Massless Landau-gauge QCD, Born projection and leading flavour only. This cancellation does not establish the absence of renormalons in full QCD.',
+    scopeZh: '仅适用于无质量朗道规范下的 Born 投影和最高味数项。相消结论不能推广为完整 QCD 中不存在重整子。',
+    change: 'Includes the sign conditions for shifted moments and the zero-shift limit.',
+    changeZh: '明确平移矩的符号条件及零平移极限。'
+  },
+  {
+    slug: 'seven-loop-on-leading-twist',
+    title: 'Seven-Loop Leading-Twist Anomalous Dimensions in the O(N) Model',
+    zhTitle: 'O(N) 模型中领头扭度算符的七圈反常维数',
+    date: '2027-01-01', edition: 1, pages: 18,
+    abstract: 'The calculation gives finite-N minimal-subtraction anomalous dimensions and Wilson–Fisher expansions for the S4, T2, T4 and A3 bilinear channels through seven loops. The paper studies the rotational correction in the Ising model and identifies cancellations among high-weight coefficients after normalization.',
+    scope: 'The arbitrary-spin extension is conditional. Hashes matched for 288 FORM input/output pairs. This checks archive integrity only. The download contains coefficient tables and checks 1–9, excluding the raw integration archive.',
+    scopeZh: '任意自旋推广仍依赖未证恒等式。288 组 FORM 输入与输出的哈希比对仅验证档案完整性。附件含系数表和第 1–9 项检查，不含原始积分档案。',
+    change: 'Distinguishes the normalized ratio through τ⁵ from the unnormalized τ⁷ term and specifies m + 1 merges.',
+    changeZh: '区分归一化比值的 τ⁵ 阶与未归一化的 τ⁷ 阶，明确 m + 1 次合并。'
+  },
+  {
+    slug: 'all-order-ri-smom-matching',
+    title: 'All-Order Leading-Flavour RI/SMOM Matching in Massless QCD',
+    zhTitle: '无质量 QCD 中 RI/SMOM 匹配的全阶最高味数项',
+    date: '2027-01-01', edition: 1, pages: 13,
+    abstract: 'Mellin kernels and local counterterms give generating functions for six quark-bilinear matching factors in two non-exceptional momentum-subtraction schemes. The formulas retain the Euclidean angle and scale. At the symmetric point they yield a finite recurrence and explicit coefficient tables through ten loops.',
+    scope: 'Massless Landau gauge and the leading flavour power at each loop order. The paper compares a separate dimensionally regulated triangle calculation through five loops.',
+    scopeZh: '限于无质量朗道规范下每圈的最高味数幂。稿中以独立的维数正规化三角图计算对照至五圈。',
+    change: 'Includes the symmetric-point tables and the six-sector triangle check.',
+    changeZh: '附对称点系数表及六扇区三角图检验。'
+  },
+  {
+    slug: 'two-terminal-context-numerator-kernel',
+    title: 'Context Equivalence and Numerator-Kernel Rank Theorems for Two-Terminal Feynman Graph Blocks',
+    zhTitle: '两端费曼图块的上下文等价与分子核秩定理',
+    date: '2027-01-01', edition: 1, pages: 45,
+    abstract: 'Which data of a two-terminal subgraph determine whether a numerator integrates to zero or belongs to an ordinary function class after insertion? The proposed criterion compares normalized momentum moments near zero. For a subdivided graph family the paper derives separate ranks for the two kernels and a rule for restricted numerator tables.',
+    scope: 'Convergent positive-mass blocks in four dimensions. The rank theorem has generic-mass hypotheses. Independent proof review is pending. Finite graph tests address examples only.',
+    scopeZh: '限于四维、正质量、严格收敛的图块。秩定理有一般质量条件。证明待独立审查，有限图计算仅检验算例。',
+    change: 'Includes the technical appendix, composition rules and counterexamples.',
+    changeZh: '含技术附录、组合规则与反例。'
+  },
+  {
+    slug: 'higgs-finite-top-leading-flavour',
+    title: 'Exact All-Order Maximal Light-Flavour Corrections to the Finite-Top-Mass Inclusive Higgs Decay Width',
+    zhTitle: '有限顶夸克质量下希格斯包容衰变宽度的全阶最高轻味数修正',
+    date: '2027-01-01', edition: 1, pages: 20,
+    abstract: 'Below the top-pair threshold, two off-shell top triangles connected by light-quark polarization chains determine the maximal light-flavour power at each relative order. The paper retains both transverse form factors and compares the resulting spectral moments with the heavy-top limit. The quoted fifth-order shift concerns one coefficient of the width.',
+    scope: 'Inclusive light hadrons with only the top Yukawa coupling. Independent replication of the full finite-mass calculation is pending.',
+    scopeZh: '仅取顶夸克 Yukawa 耦合诱导的轻强子包容宽度。有限质量全套计算待独立复算。',
+    change: 'Includes the diagram count, dimensionally regulated trace, spectral solver and numerical comparisons.',
+    changeZh: '含图计数、维数正规化迹计算、谱求解与数值对照。'
+  },
+].sort((a,b) => b.date.localeCompare(a.date));
+---
+<section id="working-papers" aria-labelledby="wp-heading">
+  <header>
+    <h2 id="wp-heading">{zh ? '独立工作论文 · Working Papers' : 'Working Papers'}</h2>
+    <p>{zh ? '余哲浩 · 英文原稿 · AI 辅助，均未经同行评审' : 'Yu Zhehao · English manuscripts · Results may change'}</p>
+    <nav aria-label={zh ? '研究导航' : 'Research navigation'}>
+      <a href="#programmes">{zh ? '研究方向' : 'Research programmes'} ↓</a>
+      <a href="/en/research/feynman-periods/#full-working-translation">{zh ? '另阅 55 册研究档案' : 'Browse the separate 55-volume archive'} ↗</a>
+    </nav>
+  </header>
+  {papers.map(p => (
+    <article id={p.slug} aria-labelledby={p.slug + '-title'}>
+      <div class="meta">
+        <time datetime={p.date}>{p.date}</time>
+        <span>{zh ? '网站版' : 'Web edition'} v{p.edition} · EN</span>
+        <strong class="draft-notice" lang="en">{notice}</strong>
+      </div>
+      {zh && <p class="local-title">{p.zhTitle}</p>}
+      <h3 id={p.slug + '-title'} lang="en"><a href={'#'+p.slug}>{p.title}</a></h3>
+      <p lang="en" class="abstract">{p.abstract}</p>
+      <p class="scope">{zh ? p.scopeZh : p.scope}</p>
+      <div class="actions">
+        <a class="button button-primary" href={'/working-papers/'+p.slug+'.pdf'} aria-label={p.title+' PDF'}>PDF · {p.pages} {zh ? '页' : 'pages'} ↗</a>
+        <a class="button button-quiet" href={'/working-papers/'+p.slug+'.zip'} download aria-label={p.title+' ZIP'}>{zh ? '复算附件' : 'Reproduction files'} · ZIP ↓</a>
+        <details>
+          <summary>{zh ? '版本记录' : 'Version history'}</summary>
+          <p>{p.date} · {zh ? '首次在本站发布。' : 'First website release. '}{zh ? p.changeZh : p.change}</p>
+        </details>
+      </div>
+    </article>
+  ))}
+</section>
+<style>
+  section{margin:1rem 0 3rem;border-top:1px solid var(--line);padding-top:1.2rem}
+  header p,.scope,details{font-size:14px;line-height:1.65}
+  h2,h3{font:500 clamp(22px,2.4vw,30px)/1.28 var(--display);margin:0}
+  h3{font:500 clamp(21px,2vw,26px)/1.32 Georgia,serif;max-width:49rem}
+  p{margin:.55rem 0;max-width:52rem}
+  nav,.meta,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem}
+  nav{margin-top:.6rem;font-size:14px}
+  article{border-top:1px solid var(--line);margin-top:1.3rem;padding-top:1.3rem;overflow-wrap:anywhere}
+  .meta{margin-bottom:.7rem;color:var(--muted);font:12px/1.5 var(--mono);gap:.35rem .9rem}
+  .meta strong{margin:0;display:inline-block;font:600 13px/1.5 var(--body)}
+  .local-title{font:500 18px/1.5 var(--display);color:var(--blue-2);margin-bottom:.2rem}
+  .abstract{font:17px/1.6 Georgia,serif}
+  .scope{border-left:2px solid var(--gold);padding-left:.75rem}
+  .actions{margin-top:1rem;gap:.6rem}
+  .button{font-size:13px;min-height:44px}
+  details{max-width:100%}
+  details[open]{flex-basis:100%}
+  summary{cursor:pointer;padding:.55rem}
+  h3 a:hover,nav a:hover,summary:hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:560px){.button{padding:10px}.actions{gap:.35rem}summary{padding-left:0}}
+</style>
